@@ -102,19 +102,27 @@
 				margin-top: 1.1em; font-family: 'Inter', sans-serif; font-size: 0.9rem;
 				letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.8);
 			}
+			/* Minimal controls: thin white icons, no background until hover.
+			   The !important rules beat the theme's default button styles. */
 			.lightbox-btn {
-				position: fixed; background: rgba(255,255,255,0.95); border: none;
-				width: 46px; height: 46px; border-radius: 50%; color: #1e2b22;
-				display: flex; align-items: center; justify-content: center;
-				cursor: pointer; font-size: 1.2rem; font-family: 'Inter', sans-serif;
-				box-shadow: 0 4px 14px rgba(0,0,0,0.4);
-				transition: background-color 0.2s ease, transform 0.15s ease;
+				position: fixed; width: 52px; height: 52px; min-width: 0;
+				padding: 0 !important; border: 0; border-radius: 50%;
+				background: transparent !important; box-shadow: none !important;
+				color: rgba(255,255,255,0.65) !important; line-height: 1;
+				display: flex; align-items: center; justify-content: center; cursor: pointer;
+				transition: color 0.2s ease, background-color 0.2s ease;
 			}
-			.lightbox-btn:hover { background: #5ea66e; color: #ffffff; transform: scale(1.08); }
-			.lightbox-close { top: 16px; right: 16px; }
-			.lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
-			.lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
-			.lightbox-prev:hover, .lightbox-next:hover { transform: translateY(-50%) scale(1.08); }
+			.lightbox-btn svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+			.lightbox-close svg { width: 24px; height: 24px; }
+			.lightbox-btn:hover, .lightbox-btn:focus-visible { color: #ffffff !important; background: rgba(255,255,255,0.08) !important; outline: none; }
+			.lightbox-close { top: 14px; right: 14px; }
+			.lightbox-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+			.lightbox-next { right: 14px; top: 50%; transform: translateY(-50%); }
+			@media screen and (max-width: 736px) {
+				/* On phones the arrows sit low and small so they never cover the photo; swiping also works */
+				.lightbox-prev, .lightbox-next { top: auto; bottom: 10px; transform: none; width: 44px; height: 44px; }
+				.lightbox-close { top: 8px; right: 8px; }
+			}
 
 			/* --- BOTTOM CTA --- */
 			.gallery-cta { text-align: center; padding: 0 1.25em 1em 1.25em; }
@@ -250,6 +258,11 @@
 							<figcaption>Ayo Rock Formations</figcaption>
 						</figure>
 
+						<figure class="gallery-item">
+							<img src="images/gallery/thumb/north-coast-surf.jpg" data-full="images/gallery/full/north-coast-surf.jpg" alt="Waves crashing against the rocky north coast near Sasariwichi" loading="lazy" />
+							<figcaption>North Coast Surf</figcaption>
+						</figure>
+
 					</div>
 
 					<div class="gallery-cta" style="margin-top: 3.5em;">
@@ -285,9 +298,9 @@
 
 		<!-- Lightbox -->
 		<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer" aria-hidden="true">
-			<button class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close">&#10005;</button>
-			<button class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous photo">&#8249;</button>
-			<button class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next photo">&#8250;</button>
+			<button class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+			<button class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+			<button class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
 			<img id="lightbox-img" src="" alt="" />
 			<p class="lightbox-caption" id="lightbox-caption"></p>
 		</div>
