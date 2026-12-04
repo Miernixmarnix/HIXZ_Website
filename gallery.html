@@ -1,0 +1,370 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Photo Gallery - HIXZ Aruba</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Photos from HIXZ hikes across Aruba — coastline, caves, dunes and hidden trails, shot on location by Marnix van Pelt." />
+		<link rel="canonical" href="https://hixzofficial.com/gallery.html" />
+
+		<meta property="og:title" content="HIXZ - Aruba Photo Gallery" />
+		<meta property="og:description" content="The wild side of Aruba, photographed on the trail: coastline, caves, dunes and hidden paths." />
+		<meta property="og:image" content="https://www.hixzofficial.com/images/HeroBlackstone.jpg" />
+		<meta property="og:url" content="https://www.hixzofficial.com/gallery.html" />
+		<meta property="og:type" content="website" />
+
+		<link rel="icon" type="image/png" href="images/favicon.png">
+
+		<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+
+		<style>
+			/* --- STICKY HEADER --- */
+			#header {
+				position: fixed !important; top: 0; left: 0; width: 100%;
+				background-color: #1e2b22 !important; z-index: 10000;
+				border-bottom: none !important; box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+			}
+			#menu { background: #1e2b22 !important; }
+			#menu ul li a:hover { color: #5ea66e !important; }
+
+			body { background-color: #1e2b22; }
+
+			/* --- PAGE INTRO --- */
+			.gallery-intro {
+				background: linear-gradient(135deg, #1e2b22 0%, #2b3036 100%);
+				padding: 8em 0 4em 0; text-align: center; color: #ffffff;
+			}
+			.gallery-intro h2 {
+				font-family: 'Archivo Black', sans-serif; color: #ffffff;
+				font-size: 2.2rem; letter-spacing: 2px; text-transform: uppercase;
+				margin-bottom: 0.6em; border: none;
+			}
+			.gallery-intro p {
+				font-family: 'Inter', sans-serif; font-weight: 300; font-size: 1.05rem;
+				line-height: 1.8; color: rgba(255,255,255,0.85);
+				max-width: 720px; margin: 0 auto 1.6em auto;
+			}
+			.gallery-hint {
+				font-family: 'Inter', sans-serif; font-size: 0.82rem; letter-spacing: 2px;
+				text-transform: uppercase; color: rgba(255,255,255,0.55);
+			}
+
+			/* --- GRID --- */
+			.gallery-section { background-color: #1e2b22; padding: 0 0 5em 0; }
+			.gallery-grid {
+				display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+				max-width: 1180px; margin: 0 auto; padding: 0 1.25em;
+			}
+			.gallery-item {
+				position: relative; margin: 0; overflow: hidden; border-radius: 10px;
+				cursor: pointer; background: #050a06; aspect-ratio: 4 / 3;
+				border: 1px solid rgba(255,255,255,0.06);
+			}
+			.gallery-item img {
+				width: 100%; height: 100%; object-fit: cover; display: block;
+				transition: transform 0.45s ease, filter 0.45s ease;
+			}
+			.gallery-item:hover img { transform: scale(1.06); filter: brightness(1.05); }
+			.gallery-item figcaption {
+				position: absolute; left: 0; right: 0; bottom: 0;
+				padding: 1.6em 1em 0.9em 1em;
+				background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0));
+				font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.82rem;
+				letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff;
+				text-align: left;
+			}
+
+			@media screen and (max-width: 980px) {
+				.gallery-grid { grid-template-columns: repeat(2, 1fr); }
+			}
+			@media screen and (max-width: 480px) {
+				.gallery-intro { padding: 6em 0 3em 0; }
+				.gallery-intro h2 { font-size: 1.5rem; }
+				.gallery-intro p { font-size: 0.9rem; padding: 0 1.25em; }
+				.gallery-grid { gap: 10px; }
+				.gallery-item figcaption { font-size: 0.7rem; letter-spacing: 1px; }
+			}
+
+			/* --- LIGHTBOX --- */
+			.lightbox {
+				display: none; position: fixed; inset: 0; z-index: 99999;
+				background: rgba(0,0,0,0.94); padding: 3em 1em;
+				box-sizing: border-box; text-align: center;
+			}
+			.lightbox.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+			.lightbox img {
+				max-width: 100%; max-height: 82vh; border-radius: 8px;
+				box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+			}
+			.lightbox-caption {
+				margin-top: 1.1em; font-family: 'Inter', sans-serif; font-size: 0.9rem;
+				letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.8);
+			}
+			.lightbox-btn {
+				position: fixed; background: rgba(255,255,255,0.95); border: none;
+				width: 46px; height: 46px; border-radius: 50%; color: #1e2b22;
+				display: flex; align-items: center; justify-content: center;
+				cursor: pointer; font-size: 1.2rem; font-family: 'Inter', sans-serif;
+				box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+				transition: background-color 0.2s ease, transform 0.15s ease;
+			}
+			.lightbox-btn:hover { background: #5ea66e; color: #ffffff; transform: scale(1.08); }
+			.lightbox-close { top: 16px; right: 16px; }
+			.lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+			.lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+			.lightbox-prev:hover, .lightbox-next:hover { transform: translateY(-50%) scale(1.08); }
+
+			/* --- BOTTOM CTA --- */
+			.gallery-cta { text-align: center; padding: 0 1.25em 1em 1.25em; }
+			.gallery-cta p {
+				font-family: 'Inter', sans-serif; font-weight: 300;
+				color: rgba(255,255,255,0.8); margin-bottom: 1.5em;
+			}
+			.gallery-btn {
+				display: inline-flex; align-items: center; justify-content: center;
+				background-color: #5ea66e; color: #ffffff !important;
+				font-family: 'Archivo Black', sans-serif; font-size: 14px;
+				letter-spacing: 1px; text-transform: uppercase; padding: 14px 36px;
+				border-radius: 50px; text-decoration: none;
+				border-bottom: none !important;
+				box-shadow: 0 10px 30px rgba(94,166,110,0.45); transition: all 0.25s ease;
+			}
+			.gallery-btn:hover { background-color: #4a8559; transform: translateY(-3px); }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<div id="page-wrapper">
+
+			<header id="header">
+				<h1><a href="index.html"><img src="images/HIXZLogo2.png" alt="HIXZ Logo" style="max-height: 35px; width: auto; vertical-align: middle; margin-top: -5px;" /></a></h1>
+				<nav id="nav">
+					<ul>
+						<li class="special">
+							<a href="#menu" class="menuToggle"><span>Menu</span></a>
+							<div id="menu">
+								<ul>
+									<li><a href="index.html">Home</a></li>
+									<li><a href="booking.html#available-packages-anchor">Explore Adventures</a></li>
+									<li><a href="gallery.html">Photo Gallery</a></li>
+									<li><a href="generic.html">About Me</a></li>
+									<li><a href="mailto:bookhixz@gmail.com">Contact Me</a></li>
+								</ul>
+							</div>
+						</li>
+					</ul>
+				</nav>
+			</header>
+
+			<article id="main">
+
+				<section class="gallery-intro">
+					<div class="inner">
+						<h2>Photo Gallery</h2>
+						<p>Every HIXZ hike gets photographed and filmed on location. This is the island as it actually looks from the trail — the windward coast, the caves, the dunes and the paths most visitors never find.</p>
+						<p class="gallery-hint">Tap any photo to view it full size</p>
+					</div>
+				</section>
+
+				<section class="gallery-section">
+					<div class="gallery-grid" id="gallery-grid">
+
+						<!-- ============================================================
+						     HOW TO ADD A PHOTO
+						     Copy one block below and change three things:
+						       1. src        — the thumbnail that loads in the grid
+						       2. data-full  — the big version shown when clicked
+						       3. the caption text + alt text (use the real location name)
+						     New gallery photos live in images/gallery/.
+						     ============================================================ -->
+
+						<figure class="gallery-item">
+							<img src="images/HeroBlackstone.jpg" data-full="images/HeroBlackstone.jpg" alt="Hiker on the black pebble shore at Blackstone Beach, Aruba" loading="lazy" />
+							<figcaption>Blackstone Beach</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/AboutFilming.jpg" data-full="images/AboutFilming.jpg" alt="Filming inside a cave in Aruba" loading="lazy" />
+							<figcaption>Cave Light</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/AboutGroup.jpg" data-full="images/AboutGroup.jpg" alt="Group climbing the rocky Aruba coastline" loading="lazy" />
+							<figcaption>Coastal Scramble</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/NaturalBridge.jpg" data-full="images/NaturalBridge.jpg" alt="The collapsed Natural Bridge on Aruba's windward coast" loading="lazy" />
+							<figcaption>Natural Bridge</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/Bushiribana.jpg" data-full="images/Bushiribana.jpg" alt="Bushiribana gold mill ruins, Aruba" loading="lazy" />
+							<figcaption>Bushiribana Ruins</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/Sarawichi.jpg" data-full="images/Sarawichi.jpg" alt="Sasariwichi dunes in northern Aruba" loading="lazy" />
+							<figcaption>Sasariwichi Dunes</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/Hooiberg.jpg" data-full="images/Hooiberg.jpg" alt="The Hooiberg trail in central Aruba" loading="lazy" />
+							<figcaption>Hooiberg</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/AltoVista.jpg" data-full="images/AltoVista.jpg" alt="Desert trail near the Alto Vista chapel, Aruba" loading="lazy" />
+							<figcaption>Alto Vista</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/BackgroundMangrove.jpg" data-full="images/BackgroundMangrove.jpg" alt="Mangroves at Mangel Halto, Aruba" loading="lazy" />
+							<figcaption>Mangel Halto</figcaption>
+						</figure>
+
+					</div>
+
+					<div class="gallery-cta" style="margin-top: 3.5em;">
+						<p>Want photos like these from your own hike?</p>
+						<a href="booking.html#available-packages-anchor" class="gallery-btn">See Upcoming Hikes</a>
+					</div>
+				</section>
+
+			</article>
+
+			<footer id="footer">
+				<!-- CALL / WHATSAPP NUMBER -->
+				<div style="text-align: center;">
+					<span class="footer-phone-label">Call or WhatsApp</span>
+					<a href="tel:+2976616966" class="footer-phone" aria-label="Call HIXZ at +297 661 6966">
+						<i class="fas fa-phone"></i> +297 661 6966
+					</a>
+				</div>
+				<ul class="icons">
+					<li><a href="https://www.youtube.com/@hixzofficial" target="_blank" rel="noopener" class="icon brands fa-youtube"><span class="label">YouTube</span></a></li>
+					<li><a href="https://www.instagram.com/hixzofficial/" target="_blank" rel="noopener" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+					<li><a href="https://www.tiktok.com/@hixzofficial" target="_blank" rel="noopener" class="icon brands fa-tiktok"><span class="label">TikTok</span></a></li>
+					<li><a href="https://www.facebook.com/profile.php?id=61560405287193" target="_blank" rel="noopener" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
+					<li><a href="mailto:bookhixz@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+				</ul>
+				<ul class="copyright">
+					<li>&copy; HIXZ</li>
+					<li>Built by Marnix van Pelt</li>
+				</ul>
+			</footer>
+
+		</div>
+
+		<!-- Lightbox -->
+		<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer" aria-hidden="true">
+			<button class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close">&#10005;</button>
+			<button class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+			<button class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next photo">&#8250;</button>
+			<img id="lightbox-img" src="" alt="" />
+			<p class="lightbox-caption" id="lightbox-caption"></p>
+		</div>
+
+		<style>
+			/* footer phone — same treatment as the other pages */
+			#footer .footer-phone {
+				display: inline-flex; align-items: center; gap: 12px;
+				margin: 0 auto 1.4em auto; padding: 14px 28px;
+				border: 2px solid #5ea66e; border-radius: 50px;
+				background: rgba(94, 166, 110, 0.12);
+				font-family: 'Archivo Black', sans-serif;
+				font-size: 1.5rem; line-height: 1.2; letter-spacing: 1px;
+				color: #ffffff !important; text-decoration: none;
+				border-bottom: 2px solid #5ea66e !important;
+				transition: all 0.25s ease;
+			}
+			#footer .footer-phone:hover, #footer .footer-phone:focus {
+				background-color: #5ea66e; color: #ffffff !important;
+				box-shadow: 0 10px 30px rgba(94, 166, 110, 0.45);
+			}
+			#footer .footer-phone i { font-size: 1.2rem; color: #5ea66e; }
+			#footer .footer-phone:hover i, #footer .footer-phone:focus i { color: #ffffff; }
+			#footer .footer-phone-label {
+				display: block; margin-bottom: 0.6em;
+				font-family: 'Inter', sans-serif; font-weight: 600;
+				font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase;
+				color: rgba(255, 255, 255, 0.85);
+			}
+			@media screen and (max-width: 480px) {
+				#footer .footer-phone { font-size: 1.25rem; padding: 14px 20px; }
+			}
+		</style>
+
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+
+		<script>
+			(function() {
+				var items   = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+				var box     = document.getElementById('lightbox');
+				var boxImg  = document.getElementById('lightbox-img');
+				var boxCap  = document.getElementById('lightbox-caption');
+				var current = 0;
+
+				function show(i) {
+					if (i < 0) i = items.length - 1;
+					if (i >= items.length) i = 0;
+					current = i;
+					var img = items[i].querySelector('img');
+					var cap = items[i].querySelector('figcaption');
+					boxImg.src = img.getAttribute('data-full') || img.src;
+					boxImg.alt = img.alt || '';
+					boxCap.textContent = cap ? cap.textContent : '';
+				}
+
+				function open(i) {
+					show(i);
+					box.classList.add('active');
+					box.setAttribute('aria-hidden', 'false');
+					document.body.style.overflow = 'hidden';
+				}
+
+				function close() {
+					box.classList.remove('active');
+					box.setAttribute('aria-hidden', 'true');
+					document.body.style.overflow = '';
+					boxImg.src = '';
+				}
+
+				items.forEach(function(item, i) {
+					item.addEventListener('click', function() { open(i); });
+				});
+
+				document.getElementById('lightbox-close').addEventListener('click', close);
+				document.getElementById('lightbox-prev').addEventListener('click', function(e) { e.stopPropagation(); show(current - 1); });
+				document.getElementById('lightbox-next').addEventListener('click', function(e) { e.stopPropagation(); show(current + 1); });
+				box.addEventListener('click', function(e) { if (e.target === box || e.target === boxImg) close(); });
+
+				document.addEventListener('keydown', function(e) {
+					if (!box.classList.contains('active')) return;
+					if (e.key === 'Escape') close();
+					if (e.key === 'ArrowLeft') show(current - 1);
+					if (e.key === 'ArrowRight') show(current + 1);
+				});
+
+				// swipe between photos on touch screens
+				var startX = null;
+				box.addEventListener('touchstart', function(e) { startX = e.changedTouches[0].clientX; }, {passive: true});
+				box.addEventListener('touchend', function(e) {
+					if (startX === null) return;
+					var dx = e.changedTouches[0].clientX - startX;
+					if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+					startX = null;
+				}, {passive: true});
+			})();
+		</script>
+
+		<!-- GoatCounter analytics (cookieless). Dashboard: https://hixzofficial.goatcounter.com -->
+		<script data-goatcounter="https://hixzofficial.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+	</body>
+</html>
