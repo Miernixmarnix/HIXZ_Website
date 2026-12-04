@@ -173,56 +173,81 @@
 
 						<!-- ============================================================
 						     HOW TO ADD A PHOTO
-						     Copy one block below and change three things:
-						       1. src        — the thumbnail that loads in the grid
-						       2. data-full  — the big version shown when clicked
-						       3. the caption text + alt text (use the real location name)
-						     New gallery photos live in images/gallery/.
+						     Each photo has two versions with the same name:
+						       images/gallery/thumb/<name>.jpg  - 800 px, loads in the grid
+						       images/gallery/full/<name>.jpg   - up to 2560 px, opens on click
+						     Copy one block below and change the name, caption and alt text.
+						     Easiest: send Claude the original and it makes both versions.
 						     ============================================================ -->
 
 						<figure class="gallery-item">
-							<img src="images/HeroBlackstone.jpg" data-full="images/HeroBlackstone.jpg" alt="Hiker on the black pebble shore at Blackstone Beach, Aruba" loading="lazy" />
-							<figcaption>Blackstone Beach</figcaption>
-						</figure>
-
-						<figure class="gallery-item">
-							<img src="images/AboutFilming.jpg" data-full="images/AboutFilming.jpg" alt="Filming inside a cave in Aruba" loading="lazy" />
-							<figcaption>Cave Light</figcaption>
-						</figure>
-
-						<figure class="gallery-item">
-							<img src="images/AboutGroup.jpg" data-full="images/AboutGroup.jpg" alt="Group climbing the rocky Aruba coastline" loading="lazy" />
-							<figcaption>Coastal Scramble</figcaption>
-						</figure>
-
-						<figure class="gallery-item">
-							<img src="images/NaturalBridge.jpg" data-full="images/NaturalBridge.jpg" alt="The collapsed Natural Bridge on Aruba's windward coast" loading="lazy" />
+							<img src="images/gallery/thumb/natural-bridge.jpg" data-full="images/gallery/full/natural-bridge.jpg" alt="Sunlight through a natural sea arch on Aruba's windward coast" loading="lazy" />
 							<figcaption>Natural Bridge</figcaption>
 						</figure>
 
 						<figure class="gallery-item">
-							<img src="images/Bushiribana.jpg" data-full="images/Bushiribana.jpg" alt="Bushiribana gold mill ruins, Aruba" loading="lazy" />
-							<figcaption>Bushiribana Ruins</figcaption>
+							<img src="images/gallery/thumb/behind-the-lens.jpg" data-full="images/gallery/full/behind-the-lens.jpg" alt="Photographing a hiker inside a sunlit limestone cave" loading="lazy" />
+							<figcaption>Behind the Lens</figcaption>
 						</figure>
 
 						<figure class="gallery-item">
-							<img src="images/Sarawichi.jpg" data-full="images/Sarawichi.jpg" alt="Waves crashing against the rocky north coast near Sasariwichi" loading="lazy" />
-							<figcaption>North Coast Surf</figcaption>
+							<img src="images/gallery/thumb/on-the-ledge.jpg" data-full="images/gallery/full/on-the-ledge.jpg" alt="Group of hikers standing on a rocky ledge above the sea" loading="lazy" />
+							<figcaption>On the Ledge</figcaption>
 						</figure>
 
 						<figure class="gallery-item">
-							<img src="images/Hooiberg.jpg" data-full="images/Hooiberg.jpg" alt="The Hooiberg trail in central Aruba" loading="lazy" />
-							<figcaption>Hooiberg</figcaption>
+							<img src="images/gallery/thumb/rope-climb.jpg" data-full="images/gallery/full/rope-climb.jpg" alt="Hiker pulling himself up a sandy slope with a rope" loading="lazy" />
+							<figcaption>Rope Climb</figcaption>
 						</figure>
 
 						<figure class="gallery-item">
-							<img src="images/AltoVista.jpg" data-full="images/AltoVista.jpg" alt="Desert trail near the Alto Vista chapel, Aruba" loading="lazy" />
-							<figcaption>Alto Vista</figcaption>
+							<img src="images/gallery/thumb/cave-light.jpg" data-full="images/gallery/full/cave-light.jpg" alt="Hiker lit by a single light in a dark cave" loading="lazy" />
+							<figcaption>Cave Light</figcaption>
 						</figure>
 
 						<figure class="gallery-item">
-							<img src="images/BackgroundMangrove.jpg" data-full="images/BackgroundMangrove.jpg" alt="Mangroves at Mangel Halto, Aruba" loading="lazy" />
-							<figcaption>Mangel Halto</figcaption>
+							<img src="images/gallery/thumb/shoreline-walk.jpg" data-full="images/gallery/full/shoreline-walk.jpg" alt="Walking along turquoise water on a white sand beach" loading="lazy" />
+							<figcaption>Shoreline Walk</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/gallery/thumb/standing-tall.jpg" data-full="images/gallery/full/standing-tall.jpg" alt="Two hikers on a rock ridge against a cloudy sky" loading="lazy" />
+							<figcaption>Standing Tall</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/gallery/thumb/golden-hour.jpg" data-full="images/gallery/full/golden-hour.jpg" alt="Portrait in warm light against coastal rocks" loading="lazy" />
+							<figcaption>Golden Hour</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/gallery/thumb/jamanota-hills.jpg" data-full="images/gallery/full/jamanota-hills.jpg" alt="Cactus and rocks above the hills on the Jamanota trail" loading="lazy" />
+							<figcaption>Jamanota Hills</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/gallery/thumb/coastal-lookout.jpg" data-full="images/gallery/full/coastal-lookout.jpg" alt="Hiker silhouetted above a rugged stretch of coastline" loading="lazy" />
+							<figcaption>Coastal Lookout</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/gallery/thumb/into-the-hills.jpg" data-full="images/gallery/full/into-the-hills.jpg" alt="Hooded hiker among rocks and cacti" loading="lazy" />
+							<figcaption>Into the Hills</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/gallery/thumb/cave-smile.jpg" data-full="images/gallery/full/cave-smile.jpg" alt="Smiling hiker inside a limestone cave" loading="lazy" />
+							<figcaption>Cave Smile</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/gallery/thumb/trail-crew.jpg" data-full="images/gallery/full/trail-crew.jpg" alt="Three friends on a trail among cacti and trees" loading="lazy" />
+							<figcaption>Trail Crew</figcaption>
+						</figure>
+
+						<figure class="gallery-item">
+							<img src="images/gallery/thumb/ayo-rock-formations.jpg" data-full="images/gallery/full/ayo-rock-formations.jpg" alt="Sunlit weathered rock at the Ayo Rock Formations" loading="lazy" />
+							<figcaption>Ayo Rock Formations</figcaption>
 						</figure>
 
 					</div>
