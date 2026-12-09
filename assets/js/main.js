@@ -43,12 +43,13 @@
 
 		}
 
-	// Scrolly.
-		$('.scrolly')
-			.scrolly({
-				speed: 1500,
-				offset: $header.outerHeight()
-			});
+	// Scrolly. (Guarded: pages without jquery.scrolly.min.js, like the trail maps, used to crash here and lose the menu.)
+		if ($.fn.scrolly)
+			$('.scrolly')
+				.scrolly({
+					speed: 1500,
+					offset: $header.outerHeight()
+				});
 
 	// Menu.
 		$('#menu')
@@ -67,6 +68,7 @@
 
 	// Header.
 		if ($banner.length > 0
+		&&	$.fn.scrollex
 		&&	$header.hasClass('alt')) {
 
 			$window.on('resize', function() { $window.trigger('scroll'); });
