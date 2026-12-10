@@ -17,27 +17,6 @@
 		<link rel="icon" type="image/png" href="images/favicon.png">
 		<meta name="google-site-verification" content="1GB8daHoGs1wBe0ikxcO7piGJ6EDoJ6WHu0D78WcjJo" />
 
-		<!-- Loader skip: fires before paint so curtain never flashes on return visits -->
-		<script>
-			(function() {
-				try {
-					if (sessionStorage.getItem('hixz_loader_seen')) {
-						var style = document.createElement('style');
-						style.textContent = '#loader-curtain { display: none !important; }';
-						document.head.appendChild(style);
-						document.addEventListener('DOMContentLoaded', function() {
-							var content = document.querySelector('.main-content-wrapper');
-							if (content) content.classList.add('no-animate');
-							var btn = document.querySelector('.floating-book-btn');
-							if (btn) btn.classList.add('no-animate');
-						});
-					} else {
-						sessionStorage.setItem('hixz_loader_seen', 'true');
-					}
-				} catch(e) {}
-			})();
-		</script>
-
 		<link rel="preload" as="image" href="images/HeroBlackstone.jpg">
 
 		<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
@@ -305,8 +284,6 @@
 				letter-spacing: 1px; text-transform: uppercase;
 				box-shadow: 0 10px 30px rgba(94, 166, 110, 0.45); z-index: 10001;
 				transition: all 0.25s ease;
-				opacity: 0;
-				animation: fadeInButton 0.5s ease forwards 3s;
 			}
 			.floating-book-btn:hover {
 				background-color: #ffffff;
@@ -314,14 +291,7 @@
 				transform: translateY(-5px);
 				box-shadow: 0 14px 36px rgba(94, 166, 110, 0.6);
 			}
-			.floating-book-btn.no-animate { opacity: 1; animation: none; }
 			@media screen and (max-width: 736px) { .floating-book-btn { bottom: 20px; right: 20px; padding: 12px 24px; font-size: 12px; } }
-			@keyframes fadeInButton { to { opacity: 1; } }
-
-			/* --- CONTENT REVEAL --- */
-			.main-content-wrapper { opacity: 0; animation: fadeInContent 0.6s ease forwards 2.6s; }
-			.main-content-wrapper.no-animate { opacity: 1; animation: none; }
-			@keyframes fadeInContent { to { opacity: 1; } }
 
 			#all-trail-options { display: none; }
 			.see-more-container { text-align: center; padding: 4rem 0; }
@@ -337,28 +307,6 @@
 			}
 			.video-item video { width: 100%; height: 100%; display: block; object-fit: cover; }
 
-			/* --- LOADER CURTAIN --- */
-			#loader-curtain {
-				position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-				background-color: #39605e !important;
-				z-index: 10000; display: flex;
-				flex-direction: column; align-items: center; justify-content: center;
-				animation: removeCurtain 0.6s cubic-bezier(0.77, 0, 0.175, 1) forwards 2.2s;
-				pointer-events: none;
-			}
-			@keyframes removeCurtain { to { transform: translateY(-100%); visibility: hidden; } }
-
-			.loader-logo {
-				opacity: 0;
-				animation: blurFadeSlide 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards 0.1s;
-			}
-			.loader-logo img { filter: drop-shadow(0px 0px 20px rgba(255, 255, 255, 0.15)); }
-			@keyframes blurFadeSlide {
-				0% { opacity: 0; filter: blur(12px); transform: translateY(30px); }
-				100% { opacity: 1; filter: blur(0px); transform: translateY(0); }
-			}
-			@media screen and (max-width: 736px) { .loader-logo img { max-width: 320px !important; } }
-
 			/* --- HERO BANNER --- */
 			/* Softer multi-layer text shadow looks more premium than hard 2px offset */
 			#banner h2 {
@@ -372,6 +320,7 @@
 			/* Dark gradient overlay so text always wins against any background photo */
 			#banner {
 				position: relative;
+				background-color: #1e2b22;
 			}
 			#banner::before {
 				content: '';
@@ -387,34 +336,6 @@
 				pointer-events: none;
 			}
 			#banner .inner { position: relative; z-index: 2; }
-
-			/* --- LOADER STATUS --- */
-			.loader-status {
-				display: flex; align-items: center; gap: 12px; margin-top: 30px;
-				color: rgba(255, 255, 255, 0.7); font-family: 'Archivo Black', sans-serif;
-				font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0;
-				animation: fadeInStatus 0.4s ease forwards 0.6s;
-			}
-			.loader-spinner {
-				width: 18px; height: 18px; border: 2px solid rgba(255, 255, 255, 0.2);
-				border-top-color: #ffffff; border-radius: 50%; animation: spin 1s linear infinite;
-			}
-			@keyframes spin { to { transform: rotate(360deg); } }
-			@keyframes fadeInStatus { to { opacity: 1; } }
-
-			#loader-curtain .welcome-text {
-				font-family: 'Inter', sans-serif; font-weight: 300; font-size: 1.1rem;
-				color: rgba(255, 255, 255, 0.8); letter-spacing: 4px; text-transform: lowercase;
-				opacity: 0; animation: fadeInWelcome 0.7s ease forwards 0.7s; margin-top: 15px;
-				text-align: center; width: 100%; padding: 0 20px; box-sizing: border-box;
-			}
-			@media screen and (max-width: 736px) {
-				#loader-curtain .welcome-text { font-size: 0.85rem !important; letter-spacing: 2px !important; }
-			}
-			@keyframes fadeInWelcome {
-				0% { opacity: 0; transform: translateY(10px); }
-				100% { opacity: 1; transform: translateY(0); }
-			}
 
 			/* --- VIDEO OVERLAYS --- */
 			.video-loading-overlay {
@@ -507,17 +428,6 @@
 	<body class="landing is-preload">
 
 		<a href="booking.html#available-packages-anchor" class="floating-book-btn">BOOK NOW</a>
-
-		<div id="loader-curtain">
-			<div class="loader-logo">
-				<img src="images/HIXZLogo2.png" alt="HIXZ Logo" style="max-width: 800px; max-height: 80vh; width: 90%; height: auto;" />
-			</div>
-			<div class="loader-status">
-				<div class="loader-spinner"></div>
-				<span>Loading...</span>
-			</div>
-			<div class="welcome-text">discover the beauty of aruba's majestic trails.</div>
-		</div>
 
 		<div id="page-wrapper">
 			<div class="main-content-wrapper">
