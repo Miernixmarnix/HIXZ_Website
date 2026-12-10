@@ -902,23 +902,65 @@
 				this.textContent = isShowing ? 'VIEW MORE TRAILS' : 'SHOW LESS';
 			});
 
-			// 50% scroll popup — skipped for already-unlocked users
-			let popupTriggered = false;
-			window.addEventListener('scroll', () => {
-				if (popupTriggered) return;
-				try {
-					if (localStorage.getItem('hixz_vip_unlocked') === 'true' || localStorage.getItem('hixz_vip') === 'true') {
-						popupTriggered = true; return;
-					}
-				} catch(e) {}
-				const pct = Math.max(0, Math.min(100,
-					(window.scrollY / (document.body.offsetHeight - window.innerHeight)) * 100
-				));
-				if (pct >= 65) {
-					const btn = document.getElementById('signup-btn');
-					if (btn && btn.hasAttribute('data-hixz-signup')) { btn.click(); popupTriggered = true; }
+			// Auto popup: only after the visitor has seen most of the site.
+			// Opens when the footer comes into view (trails + filming portfolio already passed)
+			// AND they've been on the page at least 20 seconds.
+			// Closing it without signing up snoozes the auto popup for 7 days.
+			// Skipped for already-unlocked users. Buttons still open it any time.
+			(function() {
+				const MIN_TIME_MS   = 20000;
+				const SNOOZE_DAYS   = 7;
+				const SNOOZE_KEY    = 'hixz_popup_dismissed_at';
+				const startTime     = Date.now();
+				let reachedBottom   = false;
+				let popupTriggered  = false;
+
+				function alreadyUnlockedOrSnoozed() {
+					try {
+						if (localStorage.getItem('hixz_vip_unlocked') === 'true' || localStorage.getItem('hixz_vip') === 'true') return true;
+						const dismissedAt = parseInt(localStorage.getItem(SNOOZE_KEY) || '0', 10);
+						if (dismissedAt && Date.now() - dismissedAt < SNOOZE_DAYS * 24 * 60 * 60 * 1000) return true;
+					} catch(e) {}
+					return false;
 				}
-			});
+
+				function tryOpen() {
+					if (popupTriggered || !reachedBottom) return;
+					if (alreadyUnlockedOrSnoozed()) { popupTriggered = true; return; }
+					const waited = Date.now() - startTime;
+					if (waited < MIN_TIME_MS) { setTimeout(tryOpen, MIN_TIME_MS - waited); return; }
+					const btn = document.getElementById('signup-btn');
+					if (btn && btn.hasAttribute('data-hixz-signup')) {
+						popupTriggered = true;
+						btn.click();
+						// Remember it if they close it without unlocking
+						const modal = document.getElementById('hixz-signup-modal');
+						if (modal) {
+							const watch = new MutationObserver(() => {
+								if (!modal.classList.contains('is-open')) {
+									watch.disconnect();
+									try {
+										if (localStorage.getItem('hixz_vip_unlocked') !== 'true') localStorage.setItem(SNOOZE_KEY, String(Date.now()));
+									} catch(e) {}
+								}
+							});
+							watch.observe(modal, { attributes: true, attributeFilter: ['class'] });
+						}
+					}
+				}
+
+				const footer = document.getElementById('footer');
+				if (footer && 'IntersectionObserver' in window) {
+					const bottomObserver = new IntersectionObserver(entries => {
+						if (entries.some(e => e.isIntersecting)) {
+							reachedBottom = true;
+							bottomObserver.disconnect();
+							tryOpen();
+						}
+					}, { threshold: 0.25 });
+					bottomObserver.observe(footer);
+				}
+			})();
 		</script>
 		<!-- GoatCounter analytics (cookieless). Dashboard: https://hixzofficial.goatcounter.com -->
 		<script data-goatcounter="https://hixzofficial.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
