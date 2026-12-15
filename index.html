@@ -820,17 +820,29 @@
 					modal.classList.add('is-success');
 					setUnlocked();
 					applyUnlockedState();
-					setTimeout(closeModal, 1800);
+
+					// Go straight to the VIP page, opened at the unlocked trails.
+					// Wait for the welcome email request to finish (so leaving the page
+					// doesn't cancel it), but never longer than 1.5 seconds.
+					let redirected = false;
+					function goToVip() {
+						if (redirected) return;
+						redirected = true;
+						window.location.href = 'unlocked.html#vip-trails';
+					}
+					setTimeout(goToVip, 1500);
 
 					// Fire welcome email via EmailJS
 					const userEmail = emailInput.value.trim();
-					emailjs.send('service_2obsulo', 'template_vkw95gn', {
-						to_name: userEmail.split('@')[0],
-						email:   userEmail,
-						name:    userEmail.split('@')[0],
-					}).catch(function() {
-						// Silent fail — don't interrupt the user experience
-					});
+					try {
+						emailjs.send('service_2obsulo', 'template_vkw95gn', {
+							to_name: userEmail.split('@')[0],
+							email:   userEmail,
+							name:    userEmail.split('@')[0],
+						}).then(goToVip, goToVip); // silent fail — still go to the VIP page
+					} catch(e) {
+						goToVip();
+					}
 				}
 
 				function checkUnlockOnLoad() {
@@ -904,11 +916,11 @@
 
 			// Auto popup: only after the visitor has seen most of the site.
 			// Opens when the footer comes into view (trails + filming portfolio already passed)
-			// AND they've been on the page at least 20 seconds.
+			// AND they've been on the page at least 45 seconds.
 			// Closing it without signing up snoozes the auto popup for 7 days.
 			// Skipped for already-unlocked users. Buttons still open it any time.
 			(function() {
-				const MIN_TIME_MS   = 20000;
+				const MIN_TIME_MS   = 45000;
 				const SNOOZE_DAYS   = 7;
 				const SNOOZE_KEY    = 'hixz_popup_dismissed_at';
 				const startTime     = Date.now();

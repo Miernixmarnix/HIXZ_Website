@@ -37,6 +37,22 @@
 			#menu ul li a:hover { color: #5ea66e !important; }
 
 			/* --- CORE BUTTON STYLE --- */
+			/* --- VIP UNLOCKED BADGE (premium trail cards) --- */
+			.vip-badge {
+				display: inline-flex; align-items: center; gap: 6px;
+				background: #5ea66e; color: #050a06;
+				font-family: 'Archivo Black', sans-serif; font-size: 11px;
+				letter-spacing: 0.15em; text-transform: uppercase; line-height: 1;
+				padding: 6px 12px 6px 8px; border-radius: 50px; margin-bottom: 0.9em;
+				box-shadow: 0 0 14px rgba(94, 166, 110, 0.45);
+			}
+			.vip-badge svg {
+				width: 14px; height: 14px; fill: none; stroke: #050a06;
+				stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;
+			}
+			.spotlight .content .vip-badge + h2 { margin-top: 0; }
+			#all-trail-options { scroll-margin-top: 72px; } /* clear the fixed top bar when auto-scrolling here */
+
 			.google-btn {
 				display: inline-flex; align-items: center; justify-content: center;
 				background-color: #050a06; color: #ffffff !important; padding: 14px 36px;
@@ -306,6 +322,7 @@
 						<section class="spotlight">
 							<div class="image"><img src="images/MountJamanota.jpg" alt="Cactus and rocks above the hills of Arikok on the Jamanota trail" loading="lazy" /></div>
 							<div class="content">
+								<span class="vip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 8"/></svg>VIP Unlocked</span>
 								<h2>Jamanota Trail</h2>
 								<p>Hike to the highest point in Aruba. Experience breathtaking panoramic views of the entire island from the top of this rugged loop.</p>
 								<ul class="actions"><li><a href="maps/map-jamanota.html" class="button">See Jamanota Route</a></li></ul>
@@ -315,6 +332,7 @@
 						<section class="spotlight">
 							<div class="image"><img src="images/Sarawichi.jpg" alt="Waves crashing against the rocky north coast near Sasariwichi" loading="lazy" /></div>
 							<div class="content">
+								<span class="vip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 8"/></svg>VIP Unlocked</span>
 								<h2>North Aruba - Sasariwichi Dunes</h2>
 								<p>Explore the rugged northern coast, weaving through the white sand dunes near the famous California Lighthouse.</p>
 								<ul class="actions"><li><a href="maps/map-sasarawichi.html" class="button">See Dunes Route</a></li></ul>
@@ -324,6 +342,7 @@
 						<section class="spotlight">
 							<div class="image"><img src="images/AltoVista.jpg" alt="Alto Vista Chapel Trail" loading="lazy" /></div>
 							<div class="content">
+								<span class="vip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 8"/></svg>VIP Unlocked</span>
 								<h2>Alto Vista Chapel Route</h2>
 								<p>Explore the scenic desert trails surrounding the historic Alto Vista Chapel.</p>
 								<ul class="actions"><li><a href="maps/map-altovista.html" class="button">See Route</a></li></ul>
@@ -333,6 +352,7 @@
 						<section class="spotlight">
 							<div class="image"><img src="images/AyoRocks.jpg" alt="Sunlit weathered rock at the Ayo Rock Formations" loading="lazy" onerror="this.onerror=null;this.src='images/HeroBlackstone.jpg'" /></div>
 							<div class="content">
+								<span class="vip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 8"/></svg>VIP Unlocked</span>
 								<h2>Ayo Rock Formations</h2>
 								<p>Wander between giant boulders on paths, steps and narrow passages, past ancient Arawak rock paintings and wide views of the island.</p>
 								<ul class="actions"><li><a href="maps/map-ayo.html" class="button">See Ayo Route</a></li></ul>
@@ -344,6 +364,7 @@
 						<section class="spotlight">
 							<div class="image"><img src="images/NaturalBridge.jpg" alt="Conchi Natural Pool" loading="lazy" /></div>
 							<div class="content">
+								<span class="vip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 8"/></svg>VIP Unlocked</span>
 								<h2>Conchi Natural Pool</h2>
 								<p>Discover the rugged, beautiful path leading to Aruba's famous Natural Pool.</p>
 								<ul class="actions"><li><a href="maps/map-conchi.html" class="button">See Route</a></li></ul>
@@ -353,6 +374,7 @@
 						<section class="spotlight">
 							<div class="image"><img src="images/DosPlaya.jpg" alt="Blue Aruban whiptail lizard on the rocks along the Dos Playa route" loading="lazy" /></div>
 							<div class="content">
+								<span class="vip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 8"/></svg>VIP Unlocked</span>
 								<h2>Dos Playa Route</h2>
 								<p>Experience the dramatic coastline and crashing ocean waves of Dos Playa.</p>
 								<ul class="actions"><li><a href="maps/map-dosplaya.html" class="button">See Route</a></li></ul>
@@ -362,6 +384,7 @@
 						<section class="spotlight">
 							<div class="image"><img src="images/Park.jpg" alt="Bushiribana to Malmok" loading="lazy" /></div>
 							<div class="content">
+								<span class="vip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 8"/></svg>VIP Unlocked</span>
 								<h2>Bushiribana to Malmok Beach</h2>
 								<p>A stunning coastal hike connecting the gold mill ruins directly to Malmok Beach.</p>
 								<ul class="actions"><li><a href="maps/map-malmok.html" class="button">See Route</a></li></ul>
@@ -530,6 +553,19 @@
 				hiddenDiv.style.display = isShowing ? 'none' : 'block';
 				this.textContent = isShowing ? 'VIEW MORE TRAILS' : 'SHOW LESS';
 			});
+
+			// Just signed up (index.html sends people to unlocked.html#vip-trails):
+			// open the premium trails and scroll straight to them.
+			if (window.location.hash === '#vip-trails') {
+				hiddenDiv.style.display = 'block';
+				seeMoreBtn.textContent = 'SHOW LESS';
+				window.addEventListener('load', function() {
+					hiddenDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+				});
+				setTimeout(function() {
+					hiddenDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+				}, 600);
+			}
 		</script>
 		<!-- GoatCounter analytics (cookieless). Dashboard: https://hixzofficial.goatcounter.com -->
 		<script data-goatcounter="https://hixzofficial.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

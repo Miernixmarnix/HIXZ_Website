@@ -21,11 +21,12 @@
 			xsmall:   [ null,      '480px'  ]
 		});
 
-	// Play initial animations on page load.
-		$window.on('load', function() {
+	// Play initial animations right away (as soon as the page structure is ready),
+	// instead of waiting for every image on the page to finish downloading.
+		$(function() {
 			window.setTimeout(function() {
 				$body.removeClass('is-preload');
-			}, 100);
+			}, 50);
 		});
 
 	// Mobile?
