@@ -3899,6 +3899,31 @@ input, select, textarea {
 					color: #fff;
 				}
 
+			/* Tap area of at least 44x44px per social link; the icon itself keeps its size */
+			#footer .icons li {
+				padding-right: 4px;
+			}
+
+			#footer .icons a {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				min-width: 44px;
+				min-height: 44px;
+			}
+
+			#footer .icons a:focus-visible {
+				outline: 2px solid #8dd49d;
+				outline-offset: 2px;
+				border-radius: 8px;
+			}
+
+			@media screen and (max-width: 736px) {
+				#footer .icons li {
+					padding-right: 0;
+				}
+			}
+
 		#footer .copyright {
 			color: rgba(255, 255, 255, 0.5);
 			font-size: 0.8em;

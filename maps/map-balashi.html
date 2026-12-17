@@ -216,6 +216,44 @@
 				0% { transform: scale(0.5); opacity: 1; }
 				100% { transform: scale(1.3); opacity: 0; }
 			}
+
+			/* --- Layer picker: show which map style is selected (main.css hides all radios by default) --- */
+			.leaflet-control-layers input[type="radio"] {
+				opacity: 1 !important;
+				z-index: auto !important;
+				float: none !important;
+				display: inline-block !important;
+				margin: 0 10px 0 0 !important;
+			}
+			.leaflet-control-layers input[type="radio"]:focus-visible {
+				outline: 2px solid #8dd49d !important;
+				outline-offset: 3px !important;
+			}
+			.leaflet-control-layers label:has(input:checked) {
+				color: #8dd49d !important;
+				font-weight: 700 !important;
+			}
+
+			/* --- Phones: compact stats bar above "Find My Location" so it doesn't cover the route --- */
+			@media screen and (max-width: 736px) {
+				#trail-stats {
+					top: auto;
+					bottom: 104px;
+					right: auto;
+					left: 50%;
+					transform: translateX(-50%);
+					min-width: 0;
+					width: max-content;
+					max-width: calc(100% - 30px);
+					box-sizing: border-box;
+					padding: 9px 16px;
+					border-radius: 14px;
+				}
+				#trail-stats span { display: inline-block; vertical-align: top; margin: 0 18px 0 0; font-size: 0.58rem; letter-spacing: 1.2px; white-space: nowrap; }
+				#trail-stats span:last-child { margin-right: 0; }
+				#trail-stats span strong { font-size: 0.82rem; }
+			}
+			#trail-stats a { pointer-events: auto; }
 		</style>
 	</head>
 	<body class="is-preload">
@@ -283,6 +321,25 @@
 			};
 			L.control.layers(baseMaps, null, { collapsed: false }).addTo(map);
 
+			// Zoom to the route, leaving room for the header, map controls, stats panel and button
+			function hixzFitRoute(bounds) {
+				var mapRect = document.getElementById('map').getBoundingClientRect();
+				var top = 0, bottom = 0, left = 20, right = 20;
+				['#header', '.leaflet-control-layers', '.leaflet-control-zoom'].forEach(function(sel) {
+					var el = document.querySelector(sel);
+					if (el) top = Math.max(top, el.getBoundingClientRect().bottom - mapRect.top);
+				});
+				var btn = document.querySelector('.button-container .google-btn');
+				if (btn && btn.offsetParent) bottom = Math.max(bottom, mapRect.bottom - btn.getBoundingClientRect().top);
+				var stats = document.getElementById('trail-stats');
+				if (stats && stats.offsetParent) {
+					var r = stats.getBoundingClientRect();
+					if (window.innerWidth <= 736) bottom = Math.max(bottom, mapRect.bottom - r.top);
+					else right = Math.max(right, mapRect.right - r.left);
+				}
+				map.fitBounds(bounds, { paddingTopLeft: [left, top + 12], paddingBottomRight: [right, bottom + 12] });
+			}
+
 			// BALASHI GPX
 			var gpxFile = '../GPX/Balashi_Goudmijn__Spaans_Lagoen.gpx';
 
@@ -323,7 +380,8 @@
 			});
 
 			trailLayer.on('loaded', function(e) {
-				map.fitBounds(e.target.getBounds());
+				document.getElementById('trail-stats').style.display = 'block';
+				hixzFitRoute(e.target.getBounds());
 				var distanceKm = (e.target.get_distance() / 1000).toFixed(2);
 				document.getElementById('stat-dist').innerHTML = 'Distance: <strong>' + distanceKm + ' KM</strong>';
 				document.getElementById('trail-stats').style.display = 'block';

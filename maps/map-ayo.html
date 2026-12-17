@@ -172,6 +172,44 @@
 				margin-top: 8px;
 				border: 1px solid #2a2a2a;
 			}
+
+			/* --- Layer picker: show which map style is selected (main.css hides all radios by default) --- */
+			.leaflet-control-layers input[type="radio"] {
+				opacity: 1 !important;
+				z-index: auto !important;
+				float: none !important;
+				display: inline-block !important;
+				margin: 0 10px 0 0 !important;
+			}
+			.leaflet-control-layers input[type="radio"]:focus-visible {
+				outline: 2px solid #8dd49d !important;
+				outline-offset: 3px !important;
+			}
+			.leaflet-control-layers label:has(input:checked) {
+				color: #8dd49d !important;
+				font-weight: 700 !important;
+			}
+
+			/* --- Phones: compact stats bar above "Find My Location" so it doesn't cover the route --- */
+			@media screen and (max-width: 736px) {
+				#trail-stats {
+					top: auto;
+					bottom: 104px;
+					right: auto;
+					left: 50%;
+					transform: translateX(-50%);
+					min-width: 0;
+					width: max-content;
+					max-width: calc(100% - 30px);
+					box-sizing: border-box;
+					padding: 9px 16px;
+					border-radius: 14px;
+				}
+				#trail-stats span { display: inline-block; vertical-align: top; margin: 0 18px 0 0; font-size: 0.58rem; letter-spacing: 1.2px; white-space: nowrap; }
+				#trail-stats span:last-child { margin-right: 0; }
+				#trail-stats span strong { font-size: 0.82rem; }
+			}
+			#trail-stats a { pointer-events: auto; }
 		</style>
 	</head>
 	<body class="is-preload">
@@ -239,15 +277,35 @@
 			};
 			L.control.layers(baseMaps, null, { collapsed: false }).addTo(map);
 
+			// Zoom to the route, leaving room for the header, map controls, stats panel and button
+			function hixzFitRoute(bounds) {
+				var mapRect = document.getElementById('map').getBoundingClientRect();
+				var top = 0, bottom = 0, left = 20, right = 20;
+				['#header', '.leaflet-control-layers', '.leaflet-control-zoom'].forEach(function(sel) {
+					var el = document.querySelector(sel);
+					if (el) top = Math.max(top, el.getBoundingClientRect().bottom - mapRect.top);
+				});
+				var btn = document.querySelector('.button-container .google-btn');
+				if (btn && btn.offsetParent) bottom = Math.max(bottom, mapRect.bottom - btn.getBoundingClientRect().top);
+				var stats = document.getElementById('trail-stats');
+				if (stats && stats.offsetParent) {
+					var r = stats.getBoundingClientRect();
+					if (window.innerWidth <= 736) bottom = Math.max(bottom, mapRect.bottom - r.top);
+					else right = Math.max(right, mapRect.right - r.left);
+				}
+				map.fitBounds(bounds, { paddingTopLeft: [left, top + 12], paddingBottomRight: [right, bottom + 12] });
+			}
+
 			var gpxFile = '../GPX/Ayo_Rock_Formation.gpx';
 
 			var invisiblePixel = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
 			var blueMarkerUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png';
 
-			// If the GPX file isn't uploaded yet, show a notice instead of an empty map.
-			// To activate: upload the route as GPX/Ayo_Rock_Formation.gpx (exact name). No code changes needed.
-			fetch(gpxFile, { method: 'HEAD' }).then(function(r) {
-				if (!r.ok) throw new Error('missing');
+			// No Ayo route file exists yet, so the page shows "Coming soon" + the Google Maps location
+			// and does NOT request the GPX (that request was a 404 on every visit).
+			// To activate: add the route as GPX/Ayo_Rock_Formation.gpx (exact name), then set this to true.
+			var AYO_GPX_READY = false;
+			(AYO_GPX_READY ? Promise.resolve() : Promise.reject(new Error('no route yet'))).then(function() {
 				var trailLayer = new L.GPX(gpxFile, {
 					async: true,
 					marker_options: { 
@@ -262,7 +320,8 @@
 				});
 
 				trailLayer.on('loaded', function(e) {
-					map.fitBounds(e.target.getBounds());
+					document.getElementById('trail-stats').style.display = 'block';
+					hixzFitRoute(e.target.getBounds());
 					var distanceKm = (e.target.get_distance() / 1000).toFixed(2);
 					document.getElementById('stat-dist').innerHTML = 'Distance: <strong>' + distanceKm + ' KM</strong>';
 					document.getElementById('trail-stats').style.display = 'block';
@@ -271,10 +330,15 @@
 				// No GPX yet: show the Ayo location from Google Maps instead of the trail line
 				map.remove();
 				var mapEl = document.getElementById('map');
+				// Start the Google Maps view below the header so the Exit button doesn't cover its place card
+				var headerH = document.getElementById('header').offsetHeight;
+				mapEl.style.top = headerH + 'px';
+				mapEl.style.height = 'calc(100% - ' + headerH + 'px)';
 				mapEl.innerHTML = '<iframe src="https://maps.google.com/maps?q=Ayo+Rock+Formations,+Aruba&t=k&z=16&output=embed" style="border:0;width:100%;height:100%;" loading="lazy" allowfullscreen title="Ayo Rock Formations location"></iframe>';
 				document.getElementById('stat-dist').innerHTML = 'Trail Map: <strong>COMING SOON</strong>';
 				document.getElementById('stat-time').innerHTML = '<a href="https://www.google.com/maps/search/?api=1&query=Ayo+Rock+Formations+Aruba" target="_blank" rel="noopener" style="color:#5ea66e;font-weight:600;">Get Directions &rarr;</a>';
 				document.getElementById('stat-diff').style.display = 'none';
+				document.getElementById('stat-time').style.marginRight = '0';
 				document.getElementById('trail-stats').style.display = 'block';
 				var locBtn = document.querySelector('.button-container');
 				if (locBtn) locBtn.style.display = 'none';

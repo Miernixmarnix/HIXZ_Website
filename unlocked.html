@@ -14,12 +14,17 @@
 
 		<link rel="icon" type="image/png" href="images/favicon.png">
 
-		<!-- Set unlocked state immediately on page load -->
+		<!-- VIP gate: only visitors who signed up (flags are set by the sign-up form on index.html)
+		     may see this page. Everyone else goes to the homepage. Never set the flags here. -->
 		<script>
-			try {
-				localStorage.setItem('hixz_vip', 'true');
-				localStorage.setItem('hixz_vip_unlocked', 'true');
-			} catch(e) {}
+			(function() {
+				var unlocked = false;
+				try {
+					unlocked = localStorage.getItem('hixz_vip_unlocked') === 'true' ||
+					           localStorage.getItem('hixz_vip') === 'true';
+				} catch(e) {}
+				if (!unlocked) window.location.replace('index.html');
+			})();
 		</script>
 
 		<link rel="preload" as="image" href="images/BackgroundSpookytrail.jpg">
@@ -92,6 +97,13 @@
 				box-shadow: 0 14px 36px rgba(94, 166, 110, 0.6);
 			}
 			@media screen and (max-width: 736px) { .floating-book-btn { bottom: 20px; right: 20px; padding: 12px 24px; font-size: 12px; } }
+			/* Phones: hidden until the visitor scrolls past the intro (#one), so it never covers the intro text;
+			   extra footer space keeps it off the footer credit. */
+			@media screen and (max-width: 736px) {
+				.floating-book-btn { opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s; }
+				.floating-book-btn.is-visible { opacity: 1; visibility: visible; transform: none; }
+				#footer { padding-bottom: 6.5em; }
+			}
 
 			#all-trail-options { display: none; }
 			.see-more-container { text-align: center; padding: 4rem 0; }
@@ -219,6 +231,20 @@
 	<body class="landing is-preload">
 
 		<a href="booking.html#available-packages-anchor" class="floating-book-btn">BOOK NOW</a>
+		<script>
+			// Show the floating Book Now button once the intro section (#one) has scrolled out of view
+			(function() {
+				var btn = document.querySelector('.floating-book-btn');
+				function update() {
+					var intro = document.getElementById('one');
+					if (!btn || !intro) return;
+					btn.classList.toggle('is-visible', intro.getBoundingClientRect().bottom <= 0);
+				}
+				window.addEventListener('scroll', update, { passive: true });
+				window.addEventListener('resize', update);
+				document.addEventListener('DOMContentLoaded', update);
+			})();
+		</script>
 
 		<div id="page-wrapper">
 			<div class="main-content-wrapper">
@@ -265,7 +291,7 @@
 				<section id="one" class="wrapper style1 special">
 					<div class="inner">
 						<header class="major">
-							<h2>Explore what Aruba's nature has to offer<br />Step by step.</h2>
+							<h2>Explore what Aruba's nature has to offer <br />Step by step.</h2>
 							<p>I specialize in making the experience fun, and enjoyable for everyone.<br />
 							Those are the principles I bring to every project.</p>
 						</header>
@@ -466,11 +492,11 @@
 						</a>
 					</div>
 					<ul class="icons">
-						<li><a href="https://www.youtube.com/@hixzofficial" target="_blank" rel="noopener" class="icon brands fa-youtube"><span class="label">YouTube</span></a></li>
-						<li><a href="https://www.instagram.com/hixzofficial/" target="_blank" rel="noopener" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-						<li><a href="https://www.tiktok.com/@hixzofficial" target="_blank" rel="noopener" class="icon brands fa-tiktok"><span class="label">TikTok</span></a></li>
-						<li><a href="https://www.facebook.com/profile.php?id=61560405287193" target="_blank" rel="noopener" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-						<li><a href="mailto:bookhixz@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+						<li><a href="https://www.youtube.com/@hixzofficial" target="_blank" rel="noopener" aria-label="YouTube" class="icon brands fa-youtube"><span class="label">YouTube</span></a></li>
+						<li><a href="https://www.instagram.com/hixzofficial/" target="_blank" rel="noopener" aria-label="Instagram" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+						<li><a href="https://www.tiktok.com/@hixzofficial" target="_blank" rel="noopener" aria-label="TikTok" class="icon brands fa-tiktok"><span class="label">TikTok</span></a></li>
+						<li><a href="https://www.facebook.com/profile.php?id=61560405287193" target="_blank" rel="noopener" aria-label="Facebook" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
+						<li><a href="mailto:bookhixz@gmail.com" aria-label="Email HIXZ" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
 					</ul>
 					<ul class="copyright">
 						<li>&copy; HIXZ</li>
