@@ -788,7 +788,10 @@ window.HIXZ_I18N = {
 		"Certificado de primeros auxilios de la Cruz Roja - Página 2",
 		"Certificado di prome yudansa di Cruz Cora - Pagina 2",
 		"EHBO-certificaat Rode Kruis - Pagina 2"
-	]
+	],
+	"Latest on YouTube": ["Lo último en YouTube", "Lo ultimo riba YouTube", "Nieuw op YouTube"],
+	"Sunlight Pours Into Quadirikiri Cave": ["La luz del sol entra en la cueva de Quadirikiri", "Luz di solo ta drenta Cueba di Quadirikiri", "Zonlicht stroomt de Quadirikiri-grot in"],
+	"A day out with friends, not one of my tours: we explored Quadirikiri and Fontein Cave in Arikok National Park, where sunbeams pour in through holes in the cave ceiling. Shot on my DJI Osmo Action 5 — the same cinematic style of footage every HIXZ hike comes with.": ["Un día con amigos, no uno de mis tours: exploramos las cuevas de Quadirikiri y Fontein en el Parque Nacional Arikok, donde rayos de sol entran por agujeros en el techo de la cueva. Grabado con mi DJI Osmo Action 5, el mismo estilo cinematográfico de video que incluye cada caminata de HIXZ.", "Un dia cu amigonan, no un di mi tours: nos a explora Cueba di Quadirikiri y Cueba di Fontein den Parke Nacional Arikok, unda rayonan di solo ta drenta dor di burachinan den dak di e cueba. Filma cu mi DJI Osmo Action 5 — e mesun estilo cinematico di video cu cada caminata di HIXZ ta trece.", "Een dagje uit met vrienden, geen van mijn tours: we verkenden de Quadirikiri- en Fontein-grot in Nationaal Park Arikok, waar zonnestralen door gaten in het grotplafond naar binnen vallen. Gefilmd met mijn DJI Osmo Action 5 — dezelfde filmische stijl van beelden die je bij elke HIXZ-wandeling krijgt."]
 };
 
 (function () {
